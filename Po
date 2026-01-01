@@ -1,0 +1,26 @@
+-- ServerScript (colócalo en ServerScriptService)
+
+local Players = game:GetService("Players")
+
+local BASE_PART_NAME = "BaseTeleport" -- Part en Workspace
+local PET_NAME = "Brainrot" -- Modelo del pet
+
+local basePart = workspace:WaitForChild(BASE_PART_NAME)
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(char)
+		local humanoid = char:WaitForChild("Humanoid")
+
+		humanoid.ChildAdded:Connect(function(child)
+			if child:IsA("Tool") and child.Name == PET_NAME then
+				task.wait()
+				char:MoveTo(basePart.Position + Vector3.new(0,3,0))
+
+				local petModel = workspace:FindFirstChild(PET_NAME)
+				if petModel and petModel:FindFirstChild("HumanoidRootPart") then
+					petModel.HumanoidRootPart.CFrame = basePart.CFrame + Vector3.new(2,3,0)
+				end
+			end
+		end)
+	end)
+end)
